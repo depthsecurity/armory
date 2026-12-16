@@ -167,7 +167,8 @@ def create_screenshot(txt, cols=100, save_path=None, highlight_text=[], box_text
 def run_command(cmd, leader="$ ", exclude_cmd=False, cols=100, lines=None, **kwargs):
 
     try:
-        cmd_txt = subprocess.check_output(cmd, shell=True, stderr=subprocess.STDOUT).decode().replace('\r', '')
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        cmd_txt = (result.stdout + result.stderr).replace('\r', '')
     except Exception as e:
         display_warning(f"Error running {cmd}: {e}")
         return False

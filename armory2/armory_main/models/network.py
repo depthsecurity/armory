@@ -527,7 +527,9 @@ def pre_save_ip(sender, instance, *args, **kwargs):
             try:
                 json.dumps(cidr_data)
             except Exception as e:
-                pdb.set_trace()
+                print(f"Issue with CIDR data, ignoring. {e}")
+                cidr.meta['rdap'] = {}
+                
             cidr.save()
 
         instance.cloud = bool(getattr(instance.cidr, "cloud", False))
